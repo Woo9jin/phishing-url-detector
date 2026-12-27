@@ -200,15 +200,26 @@ def misuses_brand(url: str) -> bool:
     True
     >>> misuses_brand('https://login-amazon.co.uk')
     True
+    >>> misuses_brand('https://localhost')
+    False
+    >>> misuses_brand('https://co.uk')
+    False
+    >>> misuses_brand('https://com.au')
+    False
     """
-
+    
     brands = {'paypal', 'google', 'amazon', 'microsoft', 'apple'}
     parts = get_domain(url).replace('-', '.').split('.')
     hyphen_parts = get_domain(url).split('.')
+
+    if len(hyphen_parts) < 2:
+        return False
+
     owner = hyphen_parts[-2]
-    if hyphen_parts[-2] == 'com' or hyphen_parts[-2] == 'co':
+
+    if (hyphen_parts[-2] == 'com' or hyphen_parts[-2] == 'co') and len(hyphen_parts) > 2:
         owner = hyphen_parts[-3]
-        
+
     return owner not in brands and any([x in brands for x in parts])
 
 
@@ -229,6 +240,10 @@ def score_url(url: str) -> tuple[int, list[str]]:
     (3, ['Domain is a raw IP address'])
     >>> score_url('https://paypa1.com.login.evil.com')
     (5, ['Has odd subdomains', 'Looks like a known brand'])
+    >>> score_url('https://paypal.evil.com')
+    (3, ['Uses a brand name it does not own'])
+    >>> score_url('https://paypal.com.login.evil.com')
+    (5, ['Has odd subdomains', 'Uses a brand name it does not own'])
     """
     score = 0
     comments = []
@@ -248,6 +263,10 @@ def score_url(url: str) -> tuple[int, list[str]]:
     if is_lookalike(url):
         score += 3
         comments.append('Looks like a known brand')
+
+    if misuses_brand(url):
+        score += 3
+        comments.append('Uses a brand name it does not own')
 
     return score, comments
 
