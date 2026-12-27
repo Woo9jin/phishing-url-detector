@@ -227,7 +227,7 @@ def score_url(url: str) -> tuple[int, list[str]]:
     """Return the total risk points of url and the reasons for them.
 
     Reasons are in this order:
-    IP address, shortener, odd subdomains, lookalike.
+    IP address, shortener, odd subdomains, lookalike, misused brand.
 
     Preconditions:
         - url starts with 'http://' or 'https://'
