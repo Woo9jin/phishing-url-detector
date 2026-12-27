@@ -174,6 +174,44 @@ def is_lookalike(url: str) -> bool:
     return False
 
 
+def misuses_brand(url: str) -> bool:
+    """Return whether a known brand is in the domain of url
+    but is not the owner of that domain.
+
+    The owner is the part just before the ending.
+    Brands: paypal, google, amazon, microsoft, apple
+
+    Preconditions:
+        - url starts with 'http://' or 'https://'
+
+    >>> misuses_brand('https://paypal.evil.com')
+    True
+    >>> misuses_brand('https://secure-paypal-login.com')
+    True
+    >>> misuses_brand('https://www.paypal.com/signin')
+    False
+    >>> misuses_brand('https://example.com')
+    False
+    >>> misuses_brand('https://www.amazon.com.au')
+    False
+    >>> misuses_brand('https://www.amazon.co.uk')
+    False
+    >>> misuses_brand('https://login-paypal.com')
+    True
+    >>> misuses_brand('https://login-amazon.co.uk')
+    True
+    """
+
+    brands = {'paypal', 'google', 'amazon', 'microsoft', 'apple'}
+    parts = get_domain(url).replace('-', '.').split('.')
+    hyphen_parts = get_domain(url).split('.')
+    owner = hyphen_parts[-2]
+    if hyphen_parts[-2] == 'com' or hyphen_parts[-2] == 'co':
+        owner = hyphen_parts[-3]
+        
+    return owner not in brands and any([x in brands for x in parts])
+
+
 def score_url(url: str) -> tuple[int, list[str]]:
     """Return the total risk points of url and the reasons for them.
 
