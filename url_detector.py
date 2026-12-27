@@ -151,11 +151,16 @@ def is_lookalike(url: str) -> bool:
     False
     >>> is_lookalike('https://example.com/paypa1')
     False
+    >>> is_lookalike('https://paypa1-login.com')
+    True
+    >>> is_lookalike('https://my-shop.com')
+    False
     """
 
     brands = {'paypal', 'google', 'amazon', 'microsoft', 'apple'}
     looks = {'0':'o', '1':'l', '3':'e', '5':'s'}
-    parts = get_domain(url).split('.')
+    parts = get_domain(url).replace('-', '.').split('.')
+    
 
     for part in parts:
         new = ''
@@ -241,4 +246,5 @@ if __name__ == '__main__':
     import doctest
     doctest.testmod()
     main()
+    
     
