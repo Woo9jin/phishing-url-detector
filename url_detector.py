@@ -223,6 +223,28 @@ def misuses_brand(url: str) -> bool:
     return owner not in brands and any([x in brands for x in parts])
 
 
+def is_free_hosted(url: str) -> bool:
+    """Return whether url is on a free website hosting service.
+
+    Preconditions:
+        - url starts with 'http://' or 'https://'
+
+    >>> is_free_hosted('https://roblox-login-page.pages.dev/charts')
+    True
+    >>> is_free_hosted('http://www.instagram-seven-xi.vercel.app/')
+    True
+    >>> is_free_hosted('https://www.google.com')
+    False
+    >>> is_free_hosted('https://pages.dev.evil.com')
+    False
+    """
+
+    free_hosts = {'.pages.dev', '.vercel.app', '.github.io', '.gitbook.io',
+                  '.blogspot.com', '.netlify.app', '.workers.dev'}
+
+    domain = get_domain(url)
+    return any([domain.endswith(x) for x in free_hosts])
+
 def score_url(url: str) -> tuple[int, list[str]]:
     """Return the total risk points of url and the reasons for them.
 
@@ -244,6 +266,8 @@ def score_url(url: str) -> tuple[int, list[str]]:
     (3, ['Uses a brand name it does not own'])
     >>> score_url('https://paypal.com.login.evil.com')
     (5, ['Has odd subdomains', 'Uses a brand name it does not own'])
+    >>> score_url('https://my-page.pages.dev')
+    (2, ['Is using a free hosted service'])
     """
     score = 0
     comments = []
@@ -267,6 +291,10 @@ def score_url(url: str) -> tuple[int, list[str]]:
     if misuses_brand(url):
         score += 3
         comments.append('Uses a brand name it does not own')
+
+    if is_free_hosted(url):
+        score += 2
+        comments.append('Is using a free hosted service')
 
     return score, comments
 
