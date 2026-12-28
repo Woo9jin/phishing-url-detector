@@ -17,20 +17,20 @@ Example:
     - Is using a free hosted service
 
 Note: evaluate.py counts how many URLs get flagged in two text files, with one URL per line,
-the files must be supplied by the user since the URL files are not on Github.
+the files (phishing_new.txt, safe_new.txt) must be supplied by the user since the URL files are not on Github.
 
 ## 3) THE 6 CHECKS
-- **Raw IP Adress (3 points):** the domain is an ip adress (ipv4) like 192.168.1.1 istead of a name.
+- **Raw IP Address (3 points):** the domain is an ip adress (ipv4) like 192.168.1.1 instead of a name.
 
-- **Usage of a Link Shortener (1 point):** the domain is shortend with a known link shortener like 'bit.ly', 'tinyurl.com', etc.
+- **Usage of a Link Shortener (1 point):** the domain is shortened with a known link shortener like 'bit.ly', 'tinyurl.com', etc.
 
 - **Odd Subdomain (2 points):** the URL has a common ending of a domain (net, com, org) before the last two parts.
 
 - **Domain Has a Lookalike (3 points):** any part of the domain has a lookalike of a known brand like paypal, google, amazon, microsoft, apple, etc with letters swapped for numbers like 0 for o, 1 for l, 3 for e, 5 for s.
 
-- **Brand Misusage (3 points):** any part of the domain that has a known bran like paypal, google, amazon, microsoft, apple, etc but is not the owner of the domain.
+- **Brand Misusage (3 points):** any part of the domain that has a known brand like paypal, google, amazon, microsoft, apple, etc but is not the owner of the domain.
 
-- **Free Hosted (2 points):** whther the url is on a free website hosting 
+- **Free Hosted (2 points):** whether the url is on a free website hosting 
 service like '.pages.dev', '.vercel.app', '.github.io'
 
 Low Score: 0 ~ 1 |
@@ -67,4 +67,4 @@ improve the checks, scored higher (60 / 100).
 
 - Short lists, it only knows 10 brands and 7 free hosts. Anything else gets past those checks.
 
-- Brands stuck to other words will not be flagged since the code checks whether the domain name is in BRANDS (set of many brands). For example accountfacebook.com will get past since 'accountfacebook' is not in a set that contains 'facebook', 'accountfacebook' in {'facebook'} is false.![alt text](image.png)
+- Brands stuck to other words will not be flagged since the code checks whether the domain name is in BRANDS (set of many brands). For example accountfacebook.com will get past since 'accountfacebook' is not in a set that contains 'facebook', 'accountfacebook' in {'facebook'} is false.
