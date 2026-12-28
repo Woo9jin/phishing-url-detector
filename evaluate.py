@@ -47,10 +47,10 @@ if __name__ == '__main__':
     import doctest
     doctest.testmod()
 
-    data_phish = read_urls('phishing.txt')
+    data_phish = read_urls('phishing_new.txt')
     amount_phish = count_flagged(data_phish)
 
-    data_safe = read_urls('safe.txt')
+    data_safe = read_urls('safe_new.txt')
     amount_safe = count_flagged(data_safe)
 
     print(f'Phishing caught: {amount_phish} out of {len(data_phish)}')
