@@ -53,5 +53,5 @@ if __name__ == '__main__':
     data_safe = read_urls('safe.txt')
     amount_safe = count_flagged(data_safe)
 
-    print(f'Phising caught: {amount_phish} our of {len(data_phish)}')
+    print(f'Phishing caught: {amount_phish} out of {len(data_phish)}')
     print(f'Safe wrongly flagged: {amount_safe} out of {len(data_safe)}')

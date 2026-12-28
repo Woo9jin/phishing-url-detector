@@ -1,5 +1,7 @@
 """Rate how risky a URL looks, using only its text. Never opens the link."""
 
+BRANDS = {'paypal', 'google', 'amazon', 'microsoft', 'apple', 
+          'roblox', 'facebook', 'instagram', 'coinbase', 'trezor'}
 
 def get_domain(url: str) -> str:
     """Return the domain of url in lowercase.
@@ -133,7 +135,7 @@ def is_lookalike(url: str) -> bool:
     """Return whether any part of the domain of url is a known brand
     with letters swapped for digits.
 
-    Brands: paypal, google, amazon, microsoft, apple
+    BRANDS: paypal, google, amazon, microsoft, apple
     Swaps: 0 for o, 1 for l, 3 for e, 5 for s
 
     Preconditions:
@@ -156,8 +158,6 @@ def is_lookalike(url: str) -> bool:
     >>> is_lookalike('https://my-shop.com')
     False
     """
-
-    brands = {'paypal', 'google', 'amazon', 'microsoft', 'apple'}
     looks = {'0':'o', '1':'l', '3':'e', '5':'s'}
     parts = get_domain(url).replace('-', '.').split('.')
     
@@ -169,7 +169,7 @@ def is_lookalike(url: str) -> bool:
                 new += looks[ch]
             else:
                 new += ch
-        if part != new and new in brands:
+        if part != new and new in BRANDS:
             return True
     return False
 
@@ -208,7 +208,6 @@ def misuses_brand(url: str) -> bool:
     False
     """
     
-    brands = {'paypal', 'google', 'amazon', 'microsoft', 'apple'}
     parts = get_domain(url).replace('-', '.').split('.')
     hyphen_parts = get_domain(url).split('.')
 
@@ -220,7 +219,7 @@ def misuses_brand(url: str) -> bool:
     if (hyphen_parts[-2] == 'com' or hyphen_parts[-2] == 'co') and len(hyphen_parts) > 2:
         owner = hyphen_parts[-3]
 
-    return owner not in brands and any([x in brands for x in parts])
+    return owner not in BRANDS and any([x in BRANDS for x in parts])
 
 
 def is_free_hosted(url: str) -> bool:
