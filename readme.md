@@ -20,7 +20,7 @@ Note: evaluate.py counts how many URLs get flagged in two text files, with one U
 the files (phishing_new.txt, safe_new.txt) must be supplied by the user since the URL files are not on Github.
 
 ## 3) THE 6 CHECKS
-- **Raw IP Address (3 points):** the domain is an ip adress (ipv4) like 192.168.1.1 instead of a name.
+- **Raw IP Address (3 points):** the domain is an ip address (ipv4) like 192.168.1.1 instead of a name.
 
 - **Usage of a Link Shortener (1 point):** the domain is shortened with a known link shortener like 'bit.ly', 'tinyurl.com', etc.
 
