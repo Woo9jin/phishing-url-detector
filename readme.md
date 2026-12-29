@@ -68,3 +68,5 @@ improve the checks, scored higher (60 / 100).
 - Short lists, it only knows 10 brands and 7 free hosts. Anything else gets past those checks.
 
 - Brands stuck to other words will not be flagged since the code checks whether the domain name is in BRANDS (set of many brands). For example accountfacebook.com will get past since 'accountfacebook' is not in a set that contains 'facebook', 'accountfacebook' in {'facebook'} is false.
+
+- Fake usernames that comes before @ will be ignored since get_domain only returns the domain and every checker uses it. This can result in a score of 0, low for URLs with fake usernames (example: google.com@bad.net).
