@@ -1,7 +1,9 @@
 """Rate how risky a URL looks, using only its text. Never opens the link."""
 
+
 BRANDS = {'paypal', 'google', 'amazon', 'microsoft', 'apple', 
           'roblox', 'facebook', 'instagram', 'coinbase', 'trezor'}
+
 
 def get_domain(url: str) -> str:
     """Return the domain of url in lowercase.
@@ -161,7 +163,6 @@ def is_lookalike(url: str) -> bool:
     looks = {'0':'o', '1':'l', '3':'e', '5':'s'}
     parts = get_domain(url).replace('-', '.').split('.')
     
-
     for part in parts:
         new = ''
         for ch in part:
