@@ -244,6 +244,7 @@ def is_free_hosted(url: str) -> bool:
     domain = get_domain(url)
     return any([domain.endswith(x) for x in free_hosts])
 
+
 def score_url(url: str) -> tuple[int, list[str]]:
     """Return the total risk points of url and the reasons for them.
 
